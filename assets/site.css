@@ -181,10 +181,12 @@ nav a:hover, .site-footer > a:last-child:hover { color: var(--mm-primary); text-
 }
 .growth-bar span { display: block; height: 100%; background: var(--mm-primary); }
 .growth-periods div:first-child .growth-bar span { opacity: .6; }
-.growth-periods dt, .growth-phase, .post-date { color: var(--mm-text-muted); }
+.growth-periods dt, .growth-comparison, .post-date { color: var(--mm-text-muted); }
+.growth-phase { margin: 1rem 0 .15rem; font-size: var(--text-body); font-weight: 500; }
+.growth-comparison { font-size: var(--text-caption); }
 .growth-months { gap: .7rem; margin-top: .7rem; }
 .growth-months div { grid-template-columns: minmax(0, 1fr) auto; }
-.growth-months dd.growth-bar, .growth-months .growth-phase { grid-column: 1 / -1; }
+.growth-months dd.growth-bar { grid-column: 1 / -1; }
 .growth-count { font-weight: 500; font-variant-numeric: tabular-nums; }
 
 .post-gallery { margin-top: 1.6rem; }

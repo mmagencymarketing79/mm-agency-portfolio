@@ -40,7 +40,7 @@ class Page(HTMLParser):
         self.text.append(data)
 
 
-def check_page(html, assets, external_links, unapproved_names, *, review_percentages=()):
+def check_page(html, assets, external_links, unapproved_names, *, review_percentages=(), monthly_percentages=()):
     if PRIVATE.search(html):
         raise ValueError("Private or placeholder content in portfolio page.")
     page = Page()
@@ -49,8 +49,12 @@ def check_page(html, assets, external_links, unapproved_names, *, review_percent
     reviewed = re.findall(r'<p class="growth-percentage" data-review-growth>([^<]+)</p>', html)
     if reviewed != list(review_percentages):
         raise ValueError("Unexpected growth headline in the portfolio")
+    monthly_pattern = r'<dd class="growth-count" data-monthly-growth>([^<]+)</dd>'
+    if re.findall(monthly_pattern, html) != list(monthly_percentages):
+        raise ValueError("Unexpected monthly growth in the portfolio")
     metric_page = Page()
-    metric_page.feed(re.sub(r'<p class="growth-percentage" data-review-growth>[^<]+</p>', '', html))
+    checked = re.sub(r'<p class="growth-percentage" data-review-growth>[^<]+</p>', '', html)
+    metric_page.feed(re.sub(monthly_pattern, "", checked))
     if METRIC.search(" ".join(metric_page.text)):
         raise ValueError("Portfolio metrics require an approved case source.")
     for name in unapproved_names:

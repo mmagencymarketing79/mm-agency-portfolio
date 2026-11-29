@@ -74,41 +74,42 @@ def load_monthly_growth(path, baseline):
     if set(cases) != set(CASE_IDS):
         raise ValueError("Monthly data must cover the portfolio cases")
     for case_id, case in cases.items():
-        started = case.get("collaboration_started_on")
-        started = date.fromisoformat(started) if started else None
+        started = date.fromisoformat(case["collaboration_start_month"] + "-01")
+        baseline_month = date.fromordinal(started.toordinal() - 1).replace(day=1)
         months = case["months"]
         if not months or any(type(row["count"]) is not int or row["count"] < 0 for row in months):
             raise ValueError(f"{case_id}: expected nonnegative monthly counts")
-        maximum = max(1, *(row["count"] for row in months))
         previous = None
-        entries = []
+        counts = {}
         for row in months:
             start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
             if start.day != 1 or end < start or start.strftime("%Y-%m") != end.strftime("%Y-%m") or (previous and start <= previous):
                 raise ValueError(f"{case_id}: invalid or unordered month")
             previous = end
-            partial = end.day != monthrange(start.year, start.month)[1]
-            phase = ""
-            if started:
-                if start >= started:
-                    phase = "Khi hợp tác cùng MM Agency"
-                elif end < started:
-                    phase = "Trước khi hợp tác"
-                else:
-                    phase = "Tháng bắt đầu hợp tác"
-            entries.append({
-                "month": start.strftime("%Y-%m"),
-                "label": start.strftime("Tháng %m/%Y"),
-                "coverage": f"{start:%d}–{end:%d/%m}" if partial else "",
-                "phase": phase,
-                "count": format_integer(row["count"]),
-                "bar_width": f'{row["count"] * 100 / maximum:.4f}',
-            })
+            if end.day == monthrange(start.year, start.month)[1]:
+                counts[start] = row["count"]
+        if baseline_month not in counts:
+            raise ValueError(f"{case_id}: missing the full month before collaboration")
+        base = counts[baseline_month]
+        after = [(month, count) for month, count in counts.items() if month > started]
+        if not after:
+            raise ValueError(f"{case_id}: missing full months after collaboration began")
+        changes = [(month, (Decimal(count - base) * 100 / base).quantize(
+            Decimal("0.1"), rounding=ROUND_HALF_UP
+        ) if base else None) for month, count in after]
+        maximum = max(1, *(abs(change) for _, change in changes if change is not None)) if base else 1
         baseline[case_id] = {
             "heading": "Dữ liệu ghi nhận theo tháng",
             "label": baseline[case_id]["label"],
             "scope": baseline[case_id]["scope"],
-            "months": entries,
+            "baseline_month": baseline_month.strftime("%m/%Y"),
+            "baseline_count": format_integer(base),
+            "months": [{
+                "month": month.strftime("%Y-%m"),
+                "label": month.strftime("Tháng %m/%Y"),
+                "change": (f"{change:+,.1f}".translate(str.maketrans(",.", ".,")) + "%") if change is not None else None,
+                "bar_width": f"{abs(change) * 100 / maximum:.4f}" if change is not None else "0",
+            } for month, change in changes],
             "headline": None,
         }
     return baseline

@@ -115,7 +115,9 @@ def build(*, monthly_preview=None):
         contact_url=contact_url, contact_email=CONTACT_EMAIL,
     )
     review_percentages = [item["headline"] for item in growth.values() if item["headline"]]
-    check_page(html, assets_to_copy, external_links, unapproved_names, review_percentages=review_percentages)
+    monthly_percentages = [row["change"] for item in growth.values() for row in item.get("months", ()) if row["change"]]
+    check_page(html, assets_to_copy, external_links, unapproved_names, review_percentages=review_percentages,
+               monthly_percentages=monthly_percentages)
     if output.resolve() != output:
         raise ValueError("dist/ must be a directory inside the project")
     assets = output / "assets"

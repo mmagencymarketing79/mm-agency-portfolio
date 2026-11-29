@@ -11,25 +11,23 @@ from site_checks import check_page
 
 
 class PortfolioChecks(TestCase):
-    def test_monthly_growth_labels_only_confirmed_collaboration_and_marks_partial_month(self):
+    def test_monthly_growth_uses_previous_full_month_and_excludes_transition_and_partial_month(self):
         months = [
             {"start": "2026-09-01", "end": "2026-09-30", "count": 2},
             {"start": "2026-10-01", "end": "2026-10-31", "count": 4},
             {"start": "2026-11-01", "end": "2026-11-27", "count": 3},
+            {"start": "2026-12-01", "end": "2026-12-31", "count": 5},
         ]
         baseline = load_growth(build.ROOT / "data/cases.json")
-        cases = {case_id: {"months": months} for case_id in baseline}
-        cases["o_pizza"]["collaboration_started_on"] = "2026-10-09"
+        cases = {case_id: {"months": months, "collaboration_start_month": "2026-10"} for case_id in baseline}
         with TemporaryDirectory() as temp:
             source = Path(temp) / "monthly.json"
             source.write_text(json.dumps({"cases": cases}), encoding="utf-8")
             result = load_monthly_growth(source, baseline)
-        pizza = result["o_pizza"]["months"]
-        self.assertEqual([row["phase"] for row in pizza], [
-            "Trước khi hợp tác", "Tháng bắt đầu hợp tác", "Khi hợp tác cùng MM Agency"
-        ])
-        self.assertEqual(pizza[-1]["coverage"], "01–27/11")
-        self.assertTrue(all(not row["phase"] for row in result["spotlight"]["months"]))
+        pizza = result["o_pizza"]
+        self.assertEqual(pizza["baseline_month"], "09/2026")
+        self.assertEqual(pizza["baseline_count"], "2")
+        self.assertEqual([(row["month"], row["change"]) for row in pizza["months"]], [("2026-12", "+150,0%")])
 
     def test_hq_url_accepts_only_plain_https(self):
         for bad in ("http://example.com", "https://u:p@example.com/", "https://example.com/?token=x",
