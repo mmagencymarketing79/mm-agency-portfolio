@@ -1,6 +1,19 @@
 {% macro growth_module(data) %}
 <section class="growth-module" aria-label="{{ data.heading }}">
   <h4>{{ data.heading }}</h4>
+  {% if data.months is defined %}
+  <p class="growth-label">{{ data.label }} · {{ data.scope }}</p>
+  <dl class="growth-periods growth-months">
+    {% for period in data.months %}
+    <div>
+      <dt><time datetime="{{ period.month }}">{{ period.label }}</time>{% if period.coverage %} <span>({{ period.coverage }})</span>{% endif %}</dt>
+      <dd class="growth-count">{{ period.count }}</dd>
+      {% if period.phase %}<dd class="growth-phase">{{ period.phase }}</dd>{% endif %}
+      <dd class="growth-bar" aria-hidden="true"><span style="width: {{ period.bar_width }}%"></span></dd>
+    </div>
+    {% endfor %}
+  </dl>
+  {% else %}
   <div class="growth-values">
     <div>
       {% if data.headline %}<p class="growth-percentage" data-review-growth>{{ data.headline }}</p>{% endif %}
@@ -17,7 +30,7 @@
       {% endfor %}
     </dl>
   </div>
-  <p class="growth-note">{{ data.note }}</p>
+  {% endif %}
 </section>
 {% endmacro %}
 

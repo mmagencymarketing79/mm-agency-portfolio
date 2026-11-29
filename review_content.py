@@ -1,3 +1,4 @@
+from calendar import monthrange
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import json
@@ -55,18 +56,62 @@ def load_growth(path):
             "after": format_integer(after),
             "delta": format_integer(delta, signed=True),
             "periods": (
-                {"label": "28 ngày trước mốc theo dõi", "dates": format_period(case["period_before"]),
+                {"label": "Kỳ đối chiếu đầu", "dates": format_period(case["period_before"]),
                  "bar_width": f"{before * 100 / largest_value:.4f}"},
-                {"label": "28 ngày từ mốc theo dõi", "dates": format_period(case["period_after"]),
+                {"label": "Kỳ đối chiếu tiếp theo", "dates": format_period(case["period_after"]),
                  "bar_width": f"{after * 100 / largest_value:.4f}"},
             ),
             "scope": data["display_defaults"]["scope_label"],
             "label": metric["label"],
-            "note": data["display_defaults"]["note"],
         }
     if tuple(result) != CASE_IDS or len(data["cases"]) != len(result):
         raise ValueError("Review data must contain the three portfolio cases in order")
     return result
+
+
+def load_monthly_growth(path, baseline):
+    cases = read_json(path)["cases"]
+    if set(cases) != set(CASE_IDS):
+        raise ValueError("Monthly data must cover the portfolio cases")
+    for case_id, case in cases.items():
+        started = case.get("collaboration_started_on")
+        started = date.fromisoformat(started) if started else None
+        months = case["months"]
+        if not months or any(type(row["count"]) is not int or row["count"] < 0 for row in months):
+            raise ValueError(f"{case_id}: expected nonnegative monthly counts")
+        maximum = max(1, *(row["count"] for row in months))
+        previous = None
+        entries = []
+        for row in months:
+            start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
+            if start.day != 1 or end < start or start.strftime("%Y-%m") != end.strftime("%Y-%m") or (previous and start <= previous):
+                raise ValueError(f"{case_id}: invalid or unordered month")
+            previous = end
+            partial = end.day != monthrange(start.year, start.month)[1]
+            phase = ""
+            if started:
+                if start >= started:
+                    phase = "Khi hợp tác cùng MM Agency"
+                elif end < started:
+                    phase = "Trước khi hợp tác"
+                else:
+                    phase = "Tháng bắt đầu hợp tác"
+            entries.append({
+                "month": start.strftime("%Y-%m"),
+                "label": start.strftime("Tháng %m/%Y"),
+                "coverage": f"{start:%d}–{end:%d/%m}" if partial else "",
+                "phase": phase,
+                "count": format_integer(row["count"]),
+                "bar_width": f'{row["count"] * 100 / maximum:.4f}',
+            })
+        baseline[case_id] = {
+            "heading": "Dữ liệu ghi nhận theo tháng",
+            "label": baseline[case_id]["label"],
+            "scope": baseline[case_id]["scope"],
+            "months": entries,
+            "headline": None,
+        }
+    return baseline
 
 
 def load_gallery(path, fanpages):

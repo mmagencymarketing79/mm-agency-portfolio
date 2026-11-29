@@ -14,7 +14,7 @@ from warnings import warn
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from site_checks import check_output, check_page
-from review_content import load_gallery, load_growth
+from review_content import load_gallery, load_growth, load_monthly_growth
 
 
 ROOT = Path(__file__).resolve().parent
@@ -44,7 +44,7 @@ def hq_link():
     return raw
 
 
-def build():
+def build(*, monthly_preview=None):
     hq_url = hq_link()
     contact_url = "mailto:" + CONTACT_EMAIL
     external_links = {contact_url}
@@ -55,7 +55,7 @@ def build():
     clients = []
 
     assets_to_copy = {Path(name): ROOT / "assets" / name for name in STATIC_FILES}
-    output = ROOT / "dist"
+    output = ROOT / ("dist-monthly-preview" if monthly_preview else "dist")
 
     groups = json.loads((ROOT / "data/clients.json").read_text(encoding="utf-8"))
     for group in groups:
@@ -98,6 +98,8 @@ def build():
 
     data_dir = ROOT / "data"
     growth = load_growth(data_dir / "cases.json")
+    if monthly_preview:
+        growth = load_monthly_growth(monthly_preview, growth)
     fanpages = {"o_pizza": case_links["pizza"], "the_guild": case_links["guild"], "spotlight": case_links["spotlight"]}
     galleries, gallery_assets, post_links = load_gallery(data_dir / "post-gallery.json", fanpages)
     assets_to_copy.update({asset: ROOT / "assets" / asset for asset in sorted(gallery_assets)})
@@ -148,5 +150,7 @@ def build():
 
 
 if __name__ == "__main__":
-    ArgumentParser(description=__doc__).parse_args()
-    print(f"Portfolio built at {build()}")
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--monthly-preview", type=Path, help="Build a separate local preview from reviewed monthly inputs")
+    args = parser.parse_args()
+    print(f"Portfolio built at {build(monthly_preview=args.monthly_preview)}")

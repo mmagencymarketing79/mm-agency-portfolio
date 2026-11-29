@@ -1,7 +1,6 @@
 {
   "display_defaults": {
     "heading": "Dữ liệu ghi nhận trong kỳ",
-    "note": "Số liệu ghi nhận trên toàn fanpage; các bài bên dưới là những nội dung được chọn để phân tích.",
     "scope_label": "Toàn Fanpage"
   },
   "cases": [

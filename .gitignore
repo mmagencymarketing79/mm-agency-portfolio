@@ -1,3 +1,4 @@
 /dist/
+/dist-monthly-preview/
 /.venv/
 __pycache__/
