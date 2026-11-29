@@ -1,95 +1,92 @@
 {
-  "display_defaults": {
-    "heading": "Dữ liệu ghi nhận trong kỳ",
-    "scope_label": "Toàn Fanpage"
-  },
   "cases": [
     {
       "case_id": "o_pizza",
-      "period_before": {
-        "start": "2026-08-14",
-        "end": "2026-09-10",
-        "inclusive_days": 28
-      },
-      "period_after": {
-        "start": "2026-09-11",
-        "end": "2026-10-08",
-        "inclusive_days": 28
-      },
-      "primary_metric": {
-        "label": "Hội thoại bắt đầu",
-        "scope": "whole_fanpage",
-        "before": 352,
-        "after": 668,
-        "absolute_change": 316,
-        "growth_pct": 89.8
-      },
       "consent": {
         "given": true,
-        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v2",
         "date": "2026-11-29",
         "scope": [
           "whole_fanpage_growth"
         ]
-      }
+      },
+      "baseline_month": "2026-08",
+      "baseline_count": 348,
+      "collaboration_start_month": "2026-09",
+      "changes": [
+        {
+          "month": "2026-09",
+          "percentage": "72.1"
+        },
+        {
+          "month": "2026-10",
+          "percentage": "87.6"
+        }
+      ]
     },
     {
       "case_id": "the_guild",
-      "period_before": {
-        "start": "2026-06-14",
-        "end": "2026-07-11",
-        "inclusive_days": 28
-      },
-      "period_after": {
-        "start": "2026-07-12",
-        "end": "2026-08-08",
-        "inclusive_days": 28
-      },
-      "primary_metric": {
-        "label": "Hội thoại bắt đầu",
-        "scope": "whole_fanpage",
-        "before": 18,
-        "after": 629,
-        "absolute_change": 611,
-        "growth_pct": 3394.4
-      },
       "consent": {
         "given": true,
-        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v2",
         "date": "2026-11-29",
         "scope": [
           "whole_fanpage_growth"
         ]
-      }
+      },
+      "baseline_month": "2026-06",
+      "baseline_count": 15,
+      "collaboration_start_month": "2026-07",
+      "changes": [
+        {
+          "month": "2026-07",
+          "percentage": "3173.3"
+        },
+        {
+          "month": "2026-08",
+          "percentage": "5160.0"
+        },
+        {
+          "month": "2026-09",
+          "percentage": "4246.7"
+        },
+        {
+          "month": "2026-10",
+          "percentage": "5606.7"
+        }
+      ]
     },
     {
       "case_id": "spotlight",
-      "period_before": {
-        "start": "2026-06-04",
-        "end": "2026-07-01",
-        "inclusive_days": 28
-      },
-      "period_after": {
-        "start": "2026-07-02",
-        "end": "2026-07-29",
-        "inclusive_days": 28
-      },
-      "primary_metric": {
-        "label": "Hội thoại bắt đầu",
-        "scope": "whole_fanpage",
-        "before": 34,
-        "after": 151,
-        "absolute_change": 117,
-        "growth_pct": 344.1
-      },
       "consent": {
         "given": true,
-        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v2",
         "date": "2026-11-29",
         "scope": [
           "whole_fanpage_growth"
         ]
-      }
+      },
+      "baseline_month": "2026-06",
+      "baseline_count": 39,
+      "collaboration_start_month": "2026-07",
+      "changes": [
+        {
+          "month": "2026-07",
+          "percentage": "323.1"
+        },
+        {
+          "month": "2026-08",
+          "percentage": "500.0"
+        },
+        {
+          "month": "2026-09",
+          "percentage": "423.1"
+        },
+        {
+          "month": "2026-10",
+          "percentage": "402.6"
+        }
+      ]
     }
   ]
 }

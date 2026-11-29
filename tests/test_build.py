@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -6,30 +5,17 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import build
-from review_content import load_growth, load_monthly_growth
+from review_content import load_growth
 from site_checks import check_page
 
 
 class PortfolioChecks(TestCase):
-    def test_monthly_growth_includes_transition_and_excludes_partial_month(self):
-        months = [
-            {"start": "2026-09-01", "end": "2026-09-30", "count": 2},
-            {"start": "2026-10-01", "end": "2026-10-31", "count": 4},
-            {"start": "2026-11-01", "end": "2026-11-27", "count": 3},
-            {"start": "2026-12-01", "end": "2026-12-31", "count": 5},
-        ]
-        baseline = load_growth(build.ROOT / "data/cases.json")
-        cases = {case_id: {"months": months, "collaboration_start_month": "2026-10"} for case_id in baseline}
-        with TemporaryDirectory() as temp:
-            source = Path(temp) / "monthly.json"
-            source.write_text(json.dumps({"cases": cases}), encoding="utf-8")
-            result = load_monthly_growth(source, baseline)
-        pizza = result["o_pizza"]
-        self.assertEqual(pizza["baseline_month"], "09/2026")
-        self.assertEqual(pizza["baseline_count"], "2")
+    def test_release_monthly_data_keeps_the_approved_baseline_and_transition(self):
+        pizza = load_growth(build.ROOT / "data/cases.json")["o_pizza"]
+        self.assertEqual((pizza["baseline_month"], pizza["baseline_count"]), ("08/2026", "348"))
         self.assertEqual(
             [(row["month"], row["change"], row["transition"]) for row in pizza["months"]],
-            [("2026-10", "+100,0%", True), ("2026-12", "+150,0%", False)],
+            [("2026-09", "+72,1%", True), ("2026-10", "+87,6%", False)],
         )
 
     def test_hq_url_accepts_only_plain_https(self):
@@ -44,8 +30,7 @@ class PortfolioChecks(TestCase):
 
     def test_hq_does_not_render_before_access_is_verified(self):
         with patch.dict("os.environ", {"HQ_URL": "https://example.com/hq", "HQ_ACCESS_VERIFIED": ""}):
-            with self.assertRaisesRegex(ValueError, "HQ_ACCESS_VERIFIED"):
-                build.hq_link()
+            self.assertIsNone(build.hq_link())
 
     def test_hq_link_is_optional_and_output_is_checked(self):
         with TemporaryDirectory() as temp:

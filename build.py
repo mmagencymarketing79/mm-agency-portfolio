@@ -14,7 +14,7 @@ from warnings import warn
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from site_checks import check_output, check_page
-from review_content import load_gallery, load_growth, load_monthly_growth
+from review_content import load_gallery, load_growth
 
 
 ROOT = Path(__file__).resolve().parent
@@ -29,10 +29,8 @@ CONTACT_EMAIL = "mmagencymarketing79@gmail.com"
 
 def hq_link():
     raw = os.environ.get("HQ_URL", "").strip()
-    if not raw:
+    if not raw or os.environ.get("HQ_ACCESS_VERIFIED") != "1":
         return None
-    if os.environ.get("HQ_ACCESS_VERIFIED") != "1":
-        raise ValueError("HQ_URL requires HQ_ACCESS_VERIFIED=1 after the backend access checks")
     url = urlsplit(raw)
     hostname = url.hostname or ""
     dns_name = re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", hostname)
@@ -44,7 +42,7 @@ def hq_link():
     return raw
 
 
-def build(*, monthly_preview=None):
+def build():
     hq_url = hq_link()
     contact_url = "mailto:" + CONTACT_EMAIL
     external_links = {contact_url}
@@ -55,7 +53,7 @@ def build(*, monthly_preview=None):
     clients = []
 
     assets_to_copy = {Path(name): ROOT / "assets" / name for name in STATIC_FILES}
-    output = ROOT / ("dist-monthly-preview" if monthly_preview else "dist")
+    output = ROOT / "dist"
 
     groups = json.loads((ROOT / "data/clients.json").read_text(encoding="utf-8"))
     for group in groups:
@@ -98,8 +96,6 @@ def build(*, monthly_preview=None):
 
     data_dir = ROOT / "data"
     growth = load_growth(data_dir / "cases.json")
-    if monthly_preview:
-        growth = load_monthly_growth(monthly_preview, growth)
     fanpages = {"o_pizza": case_links["pizza"], "the_guild": case_links["guild"], "spotlight": case_links["spotlight"]}
     galleries, gallery_assets, post_links = load_gallery(data_dir / "post-gallery.json", fanpages)
     assets_to_copy.update({asset: ROOT / "assets" / asset for asset in sorted(gallery_assets)})
@@ -152,7 +148,5 @@ def build(*, monthly_preview=None):
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--monthly-preview", type=Path, help="Build a separate local preview from reviewed monthly inputs")
-    args = parser.parse_args()
-    print(f"Portfolio built at {build(monthly_preview=args.monthly_preview)}")
+    ArgumentParser(description=__doc__).parse_args()
+    print(f"Portfolio built at {build()}")
