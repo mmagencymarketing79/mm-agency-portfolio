@@ -1,0 +1,136 @@
+{
+  "cases": {
+    "o_pizza": {
+      "fanpage": "https://www.facebook.com/opizza.pizzacamtaykieuviet",
+      "posts": [
+        {
+          "item_id": "pizza-bo-la-lot",
+          "canonical_post_id": "pfbid02NMqyrVfEFhciRnaPk5L9H6Z9vXJwiQXLu3egA8CGtEAgDCy6yE1Pxn3C5LjPsN7Zl",
+          "post_url": "https://www.facebook.com/share/p/19RkkmYuzv/",
+          "asset": "pizza-bo-la-lot-frame.webp",
+          "alt": "Khung album gồm các góc cận phần nhân, lớp vỏ và phần ăn pizza bò lá lốt",
+          "width": 758,
+          "height": 633,
+          "title": "Pizza bò lá lốt sốt tiêu đen",
+          "date_label": "03/09",
+          "published_at": null,
+          "caption": "Góc cận cho thấy phần nhân bò lá lốt và lớp vỏ."
+        },
+        {
+          "item_id": "pizza-khong-tron",
+          "canonical_post_id": "pfbid07PXk14mevVZHPT3EAMJ6P6tWVZukmEFeDFHsdq4qxkUQrGkNHy4kMRTgtEKAQd4tl",
+          "post_url": "https://www.facebook.com/opizza.pizzacamtaykieuviet/posts/pfbid07PXk14mevVZHPT3EAMJ6P6tWVZukmEFeDFHsdq4qxkUQrGkNHy4kMRTgtEKAQd4tl",
+          "asset": "pizza-khong-tron-frame.webp",
+          "alt": "Khung album gồm ảnh mở hộp đỏ và hai góc chụp bánh pizza gập",
+          "width": 758,
+          "height": 711,
+          "title": "Ủa, pizza gì mà không tròn?",
+          "date_label": "16/10/2026",
+          "published_at": "2026-10-16",
+          "caption": "Góc mở hộp giải thích hình dáng chiếc bánh."
+        },
+        {
+          "item_id": "pizzacheese",
+          "canonical_post_id": "2529099734238978",
+          "post_url": "https://www.facebook.com/reel/2529099734238978",
+          "asset": "pizzacheese-frame.webp",
+          "alt": "Khung video dọc với pizza phủ phô mai và dòng chữ Cách Ổ làm pizza ngập phô mai",
+          "width": 355,
+          "height": 628,
+          "title": "Team phô mai ơi",
+          "date_label": "",
+          "published_at": null,
+          "caption": "Video mở bằng cận cảnh phô mai và đặt câu hỏi về cách làm bánh."
+        }
+      ]
+    },
+    "the_guild": {
+      "fanpage": "https://www.facebook.com/theguildworkshop",
+      "posts": [
+        {
+          "item_id": "guild-hen-ho-doi-gio",
+          "canonical_post_id": "1605106041628223",
+          "post_url": "https://www.facebook.com/103346218426645/posts/1605106041628223",
+          "asset": "guild-hen-ho-doi-gio-frame.webp",
+          "alt": "Toàn bộ khung video bài workshop, với người tham gia chế tác trang sức tại bàn",
+          "width": 758,
+          "height": 513,
+          "title": "Hẹn hò đổi gió, tự làm trang sức tặng người thương",
+          "date_label": "12/10",
+          "published_at": null,
+          "caption": "Khung video cho thấy những người tham gia cùng thao tác tại bàn."
+        },
+        {
+          "item_id": "guilddeal",
+          "canonical_post_id": "1591687876303373",
+          "post_url": "https://www.facebook.com/100063865283323/posts/1591687876303373/",
+          "asset": "guilddeal-frame.webp",
+          "alt": "Poster ưu đãi Đi 1 tặng 1 với hai người ngồi chế tác trang sức",
+          "width": 378,
+          "height": 471,
+          "title": "Mua 1 tặng 1 – Có đôi có deal",
+          "date_label": "29/09",
+          "published_at": null,
+          "caption": "Poster kết hợp thông điệp ưu đãi tháng 10 với cảnh hai người cùng làm trang sức."
+        },
+        {
+          "item_id": "guildsilver",
+          "canonical_post_id": "164120507468498",
+          "post_url": "https://www.facebook.com/story.php?story_fbid=pfbid0jvmbJ1MDgQq71AbpnhcmgTHpWGJm3ypjDLeKrVMZaaNHQp3VomE5i4SMhSL33PSAl&id=100063865283323",
+          "asset": "guildsilver-frame.webp",
+          "alt": "Poster nền tối với thông điệp nhận bạc miễn phí và ảnh chiếc nhẫn trên bàn chế tác",
+          "width": 527,
+          "height": 650,
+          "title": "Tặng bạc miễn phí khi đến The Guild",
+          "date_label": "14/11",
+          "published_at": null,
+          "caption": "Poster làm nổi bật quà tặng bằng chữ tương phản và đặt chiếc nhẫn ở phần dưới khung."
+        }
+      ]
+    },
+    "spotlight": {
+      "fanpage": "https://www.facebook.com/spotlightquangcaoidol",
+      "posts": [
+        {
+          "item_id": "spotlight-congbeyond",
+          "canonical_post_id": "122223773204867152",
+          "post_url": "https://www.facebook.com/share/p/1G4JYT5Apq/?mibextid=wwXIfr",
+          "asset": "spotlight-congbeyond-frame.webp",
+          "alt": "Khung album roadshow và LED ở nhiều góc phố, ô cuối hiện dấu cộng mười hai",
+          "width": 758,
+          "height": 904,
+          "title": "CONGBeyond the Stars",
+          "date_label": "29/10",
+          "published_at": null,
+          "caption": "Xe roadshow và màn hình LED cùng xuất hiện trong khung phố."
+        },
+        {
+          "item_id": "spotlight-congbrilliance",
+          "canonical_post_id": "122182822430867152",
+          "post_url": "https://www.facebook.com/spotlightquangcaoidol/posts/122182822430867152",
+          "asset": "spotlight-congbrilliance-frame.webp",
+          "alt": "Khung album gồm nhiều góc chụp màn hình LED tại Tràng Tiền Plaza, ô cuối hiện dấu cộng mười bốn",
+          "width": 758,
+          "height": 736,
+          "title": "CONGBrilliance",
+          "date_label": "01/02",
+          "published_at": null,
+          "caption": "Màn hình LED nhìn từ ngoài phố tại Tràng Tiền Plaza."
+        },
+        {
+          "item_id": "spotlight-foodtruck",
+          "canonical_post_id": "pfbid02wweJAPb2HsRsAENQtuKDGLp2sQa8yo4SzcgNV6WWc9ZyiMxoPBEPS71eetc7ddnql",
+          "post_url": "https://www.facebook.com/share/p/1FFYUwwptu/?mibextid=wwXIfr",
+          "asset": "spotlight-foodtruck-frame.webp",
+          "alt": "Bố cục album gồm toàn cảnh xe foodtruck, biển HIEUTHUHAI, poster và góc trưng bày. Ô cuối hiện dấu cộng ba.",
+          "width": 567,
+          "height": 690,
+          "title": "Foodtruck HIEUTHUHAI",
+          "date_label": "25/11",
+          "published_at": null,
+          "caption": "Khung album đi từ toàn cảnh chiếc xe đến poster và các chi tiết trưng bày."
+        }
+      ]
+    }
+  }
+}

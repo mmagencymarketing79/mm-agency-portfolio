@@ -1,0 +1,117 @@
+[
+  {
+    "title": "F&B",
+    "clients": [
+      {
+        "name": "Ổ Pizza",
+        "logo": "o-pizza.png",
+        "link": "https://www.facebook.com/opizza.pizzacamtaykieuviet",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      },
+      {
+        "name": "Yan Ting – Mì Hoa",
+        "logo": "yan-ting.png",
+        "link": "https://www.facebook.com/profile.php?id=61593201060587",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      },
+      {
+        "name": "Nàng Tấm",
+        "logo": "nang-tam.png",
+        "link": "https://www.facebook.com/nangtam.sg",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "Meta Ads",
+    "clients": [
+      {
+        "name": "CineMind",
+        "logo": "cinemind.png",
+        "link": "https://www.facebook.com/cinemind.escape",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      },
+      {
+        "name": "The Guild Of The Rings",
+        "logo": "the-guild-of-the-rings.png",
+        "link": "https://www.facebook.com/theguildworkshop",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      },
+      {
+        "name": "Spotlight",
+        "logo": "spotlight.png",
+        "link": "https://www.facebook.com/spotlightquangcaoidol",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      },
+      {
+        "name": "Hienne Bio",
+        "logo": "hienne-bio.png",
+        "link": "https://www.facebook.com/profile.php?id=61595216191793",
+        "consent": {
+          "given": true,
+          "confirmed_by": "Chủ dự án xác nhận khách đã duyệt",
+          "date": "2026-11-28",
+          "scope": [
+            "name",
+            "logo",
+            "fanpage"
+          ]
+        }
+      }
+    ]
+  }
+]

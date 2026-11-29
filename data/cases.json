@@ -1,0 +1,96 @@
+{
+  "display_defaults": {
+    "heading": "Dữ liệu ghi nhận trong kỳ",
+    "note": "Số liệu ghi nhận trên toàn fanpage; các bài bên dưới là những nội dung được chọn để phân tích.",
+    "scope_label": "Toàn Fanpage"
+  },
+  "cases": [
+    {
+      "case_id": "o_pizza",
+      "period_before": {
+        "start": "2026-08-14",
+        "end": "2026-09-10",
+        "inclusive_days": 28
+      },
+      "period_after": {
+        "start": "2026-09-11",
+        "end": "2026-10-08",
+        "inclusive_days": 28
+      },
+      "primary_metric": {
+        "label": "Hội thoại bắt đầu",
+        "scope": "whole_fanpage",
+        "before": 352,
+        "after": 668,
+        "absolute_change": 316,
+        "growth_pct": 89.8
+      },
+      "consent": {
+        "given": true,
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "date": "2026-11-29",
+        "scope": [
+          "whole_fanpage_growth"
+        ]
+      }
+    },
+    {
+      "case_id": "the_guild",
+      "period_before": {
+        "start": "2026-06-14",
+        "end": "2026-07-11",
+        "inclusive_days": 28
+      },
+      "period_after": {
+        "start": "2026-07-12",
+        "end": "2026-08-08",
+        "inclusive_days": 28
+      },
+      "primary_metric": {
+        "label": "Hội thoại bắt đầu",
+        "scope": "whole_fanpage",
+        "before": 18,
+        "after": 629,
+        "absolute_change": 611,
+        "growth_pct": 3394.4
+      },
+      "consent": {
+        "given": true,
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "date": "2026-11-29",
+        "scope": [
+          "whole_fanpage_growth"
+        ]
+      }
+    },
+    {
+      "case_id": "spotlight",
+      "period_before": {
+        "start": "2026-06-04",
+        "end": "2026-07-01",
+        "inclusive_days": 28
+      },
+      "period_after": {
+        "start": "2026-07-02",
+        "end": "2026-07-29",
+        "inclusive_days": 28
+      },
+      "primary_metric": {
+        "label": "Hội thoại bắt đầu",
+        "scope": "whole_fanpage",
+        "before": 34,
+        "after": 151,
+        "absolute_change": 117,
+        "growth_pct": 344.1
+      },
+      "consent": {
+        "given": true,
+        "confirmed_by": "Chủ dự án duyệt bản web phát hành v1",
+        "date": "2026-11-29",
+        "scope": [
+          "whole_fanpage_growth"
+        ]
+      }
+    }
+  ]
+}

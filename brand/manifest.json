@@ -1,0 +1,123 @@
+{
+  "id": "mm-agency-brand@1.0.0",
+  "version": "1.0.0",
+  "approved_on": "2026-11-29",
+  "profiles": {
+    "shared": {
+      "primary": "#6D0000",
+      "canvas": "#F7F3EB",
+      "font_template": "Arial, Helvetica, sans-serif"
+    },
+    "portfolio": {
+      "font_family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "logo": "logo/mm-lockup-horizontal-red.svg",
+      "public_css": "../assets/brand.css"
+    }
+  },
+  "assets": [
+    {
+      "id": "mm-lockup-horizontal-cream",
+      "path": "logo/mm-lockup-horizontal-cream.svg",
+      "sha256": "fc32f18326eaee97aa5e177196496b8ecd151e3c2363f7a4573a4a6589446437",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-lockup-horizontal-red",
+      "path": "logo/mm-lockup-horizontal-red.svg",
+      "sha256": "667c6eb1d7ab5b47e6fbbfba8adf13f679c25c487464ecf2e11b2db187c29b93",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-mark-cream",
+      "path": "logo/mm-mark-cream.svg",
+      "sha256": "1995f1872c6f664e7ab84ccb59422a56fdd3e7564dc20f64544682d1b11e218c",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-mark-red",
+      "path": "logo/mm-mark-red.svg",
+      "sha256": "7b1ca7e54ff69909db81ba9948cd3888475fddbb3e6aac853127877880b95441",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-mark-cream-png",
+      "path": "logo/png/mm-mark-cream.png",
+      "sha256": "bb4a8cfcd3da40b35af890cb312d4f225c192a56860dc9d85817ea09f1794ec5",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-mark-red-png",
+      "path": "logo/png/mm-mark-red.png",
+      "sha256": "e921d51b397d1762769785009ddec68b14f08abe1d09c2d3ce05f22e193b5e07",
+      "role": "approved MM logo master or export",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-brand",
+      "path": "tokens/mm-brand.css",
+      "sha256": "033d773fe1f5b304722d4b7c9d58cbbc9c499805a85e3ceb0e49784396478207",
+      "role": "approved brand tokens",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "mm-brand.tokens",
+      "path": "tokens/mm-brand.tokens.json",
+      "sha256": "791d73073b09ac8d1d3016b8177ffe58dd4ba4778955804a871dbde5f06cde0c",
+      "role": "approved brand tokens",
+      "provenance": "MM-Agency-Brand-v1.0.0",
+      "usage": "MM Agency brand use across Portfolio, HQ and Studio"
+    },
+    {
+      "id": "BeVietnamPro-Medium",
+      "path": "../assets/fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "role": "Portfolio font",
+      "provenance": "Portfolio public v1",
+      "usage": "SIL Open Font License 1.1",
+      "weight": 500
+    },
+    {
+      "id": "BeVietnamPro-Regular",
+      "path": "../assets/fonts/BeVietnamPro-Regular.ttf",
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+      "role": "Portfolio font",
+      "provenance": "Portfolio public v1",
+      "usage": "SIL Open Font License 1.1",
+      "weight": 400
+    },
+    {
+      "id": "BeVietnamPro-SemiBold",
+      "path": "../assets/fonts/BeVietnamPro-SemiBold.ttf",
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+      "role": "Portfolio font",
+      "provenance": "Portfolio public v1",
+      "usage": "SIL Open Font License 1.1",
+      "weight": 600
+    },
+    {
+      "id": "OFL",
+      "path": "../assets/fonts/OFL.txt",
+      "sha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "role": "Font license",
+      "provenance": "Portfolio public v1",
+      "usage": "SIL Open Font License 1.1"
+    }
+  ]
+}

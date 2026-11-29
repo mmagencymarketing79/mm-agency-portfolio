@@ -1,0 +1,44 @@
+/* MM Agency 1.0.0 • approved • 2026-11-29 */
+:root {
+  --mm-primary: #6D0000;
+  --mm-pressed: #520000;
+  --mm-material-highlight: #8A0D0D;
+  --mm-canvas: #F7F3EB;
+  --mm-surface: #FFFDF8;
+  --mm-text: #2B2523;
+  --mm-text-muted: #6B625D;
+  --mm-border-subtle: #DED6CA;
+  --mm-tint: #F4E6E0;
+  --mm-control-border: #877C72;
+  --shop-accent: #245B73;
+  --shop-surface: #E8EFF2;
+  --state-success-text: #2D5F44;
+  --state-success-surface: #E9F2EB;
+  --state-warning-text: #785013;
+  --state-warning-surface: #FAEDD2;
+  --state-error-text: #A32F35;
+  --state-error-surface: #FBECEF;
+  --state-info-text: #224D7A;
+  --state-info-surface: #EBF1FA;
+  --mm-font-family: Arial, Helvetica, sans-serif;
+  --mm-font-weight-regular: 400;
+  --mm-font-weight-bold: 700;
+  --mm-font-size-caption: 14px;
+  --mm-font-size-body: 16px;
+  --mm-font-size-lead: 20px;
+  --mm-font-size-section: 32px;
+  --mm-font-size-display: 56px;
+  --mm-line-height-body: 1.5;
+  --mm-line-height-display: 1.12;
+  --mm-space-4: 4px;
+  --mm-space-8: 8px;
+  --mm-space-12: 12px;
+  --mm-space-16: 16px;
+  --mm-space-24: 24px;
+  --mm-space-32: 32px;
+  --mm-space-48: 48px;
+  --mm-space-64: 64px;
+  --mm-radius-control: 6px;
+  --mm-radius-card: 12px;
+  --mm-radius-media: 16px;
+}

@@ -1,0 +1,45 @@
+{% macro growth_module(data) %}
+<section class="growth-module" aria-label="{{ data.heading }}">
+  <h4>{{ data.heading }}</h4>
+  <div class="growth-values">
+    <div>
+      {% if data.headline %}<p class="growth-percentage" data-review-growth>{{ data.headline }}</p>{% endif %}
+      <p class="growth-label">{{ data.label }} · {{ data.scope }}</p>
+      <p class="growth-support">{{ data.before }} → {{ data.after }} hội thoại · {{ data.delta }}</p>
+    </div>
+    <dl class="growth-periods">
+      {% for period in data.periods %}
+      <div>
+        <dt>{{ period.label }}</dt>
+        <dd>{{ period.dates }}</dd>
+        <dd class="growth-bar" aria-hidden="true"><span style="width: {{ period.bar_width }}%"></span></dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+  <p class="growth-note">{{ data.note }}</p>
+</section>
+{% endmacro %}
+
+{% macro post_gallery(posts) %}
+<section class="post-gallery" aria-label="Bài viết được chọn">
+  <h4>Bài viết được chọn</h4>
+  <ul class="post-grid">
+    {% for post in posts %}
+    <li class="post-card">
+      <figure>
+        <div class="post-cover"><img src="./assets/{{ post.asset }}" alt="{{ post.alt }}" width="{{ post.width }}" height="{{ post.height }}" loading="lazy"></div>
+        <figcaption>
+          <h5>{{ post.title }}</h5>
+          {% if post.date_label %}<p class="post-date">{% if post.published_at %}<time datetime="{{ post.published_at }}">{{ post.date_label }}</time>{% else %}{{ post.date_label }}{% endif %}</p>{% endif %}
+          <p>{{ post.caption }}</p>
+          {% if post.post_url %}
+          <a class="source-link" href="{{ post.post_url }}" aria-label="Xem bài viết gốc: {{ post.title }}">Xem bài viết gốc ↗</a>
+          {% endif %}
+        </figcaption>
+      </figure>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}

@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "status": "approved",
+  "approvedOn": "2026-11-29",
+  "owner": "A1",
+  "releaseOwner": "PM",
+  "color": {
+    "mm": {
+      "primary": "#6D0000",
+      "pressed": "#520000",
+      "materialHighlight": "#8A0D0D",
+      "canvas": "#F7F3EB",
+      "surface": "#FFFDF8",
+      "text": "#2B2523",
+      "textMuted": "#6B625D",
+      "borderSubtle": "#DED6CA",
+      "tint": "#F4E6E0",
+      "controlBorder": "#877C72"
+    },
+    "shop": {
+      "scope": "shop",
+      "fallback": "#245B73",
+      "fallbackSurface": "#E8EFF2",
+      "overrides": {}
+    },
+    "state": {
+      "success": {
+        "text": "#2D5F44",
+        "surface": "#E9F2EB"
+      },
+      "warning": {
+        "text": "#785013",
+        "surface": "#FAEDD2"
+      },
+      "error": {
+        "text": "#A32F35",
+        "surface": "#FBECEF"
+      },
+      "info": {
+        "text": "#224D7A",
+        "surface": "#EBF1FA"
+      }
+    }
+  },
+  "type": {
+    "family": "Arial, Helvetica, sans-serif",
+    "weight": {
+      "regular": 400,
+      "bold": 700
+    },
+    "webPx": {
+      "caption": 14,
+      "body": 16,
+      "lead": 20,
+      "section": 32,
+      "display": 56
+    },
+    "lineHeight": {
+      "body": 1.5,
+      "display": 1.12
+    },
+    "carouselPx": {
+      "label": 24,
+      "body": 32,
+      "cta": 31,
+      "metric": 189
+    }
+  },
+  "spacePx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radiusPx": {
+    "control": 6,
+    "card": 12,
+    "media": 16
+  }
+}

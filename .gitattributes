@@ -1,0 +1,4 @@
+# Preserve the approved asset hashes across Windows and Linux clones.
+/assets/** -text whitespace=cr-at-eol
+/brand/** -text whitespace=cr-at-eol
+/templates/*.html text eol=lf

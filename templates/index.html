@@ -1,0 +1,142 @@
+{% from "review-content.html" import growth_module, post_gallery %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MM Agency tập trung vào nội dung cho nhà hàng, quán ăn và workshop.">
+  <meta name="theme-color" content="#F7F3EB">
+  <title>MM Agency — Portfolio</title>
+  <link rel="stylesheet" href="./assets/brand.css">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top"><img src="./assets/mm-lockup-horizontal-red.svg" alt="MM Agency"></a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#khach-hang">Khách hàng</a>
+      <a href="#cach-tiep-can">Cách tiếp cận</a>
+      <a href="#du-an">Góc nhìn nội dung</a>
+      <a href="#lien-he">Liên hệ</a>
+      {% if hq_url %}<a class="button hq-entry" href="{{ hq_url }}">Vào Agency HQ</a>{% endif %}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">MM AGENCY · F&amp;B &amp; TRẢI NGHIỆM</p>
+        <h1 id="hero-title">Kể chuyện món ăn, không gian và trải nghiệm.</h1>
+      </div>
+      <div class="hero-intro">
+        <p>MM tập trung vào nội dung cho nhà hàng, quán ăn và workshop: chọn điều cần kể, cách thể hiện và kênh tiếp cận khách hàng.</p>
+        <div class="hero-actions">
+          <a class="button" href="{{ contact_url }}">Trao đổi về dự án</a>
+          <a class="text-link" href="#du-an">Xem góc nhìn nội dung</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ruled wrap" id="khach-hang" aria-labelledby="clients-title">
+      <h2 id="clients-title">Khách hàng đã hợp tác</h2>
+      <ul class="client-grid">
+        {% for client in clients %}
+        <li class="client-card">
+          <a href="{{ client.link }}" aria-label="Xem fanpage {{ client.name }}">
+            <div class="client-logo">
+              <img src="./assets/clients/{{ client.logo }}" alt="" loading="lazy">
+            </div>
+            <span class="client-name">{{ client.name }}</span>
+            <span class="client-link" aria-hidden="true">Fanpage ↗</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="section ruled wrap" id="cach-tiep-can" aria-labelledby="approach-title">
+      <span class="legacy-anchor" id="huong-lam-viec"></span><span class="legacy-anchor" id="quy-trinh"></span>
+      <h2 id="approach-title">Cách tiếp cận</h2>
+      <ol class="approach-grid">
+        <li>
+          <span class="step-index" aria-hidden="true">01</span>
+          <h3>Bắt đầu từ điều khách muốn biết</h3>
+          <p>Món ăn có gì? Không gian ra sao? Một buổi workshop diễn ra thế nào? Làm rõ điều cần kể trước khi chọn định dạng nội dung.</p>
+        </li>
+        <li>
+          <span class="step-index" aria-hidden="true">02</span>
+          <h3>Chọn chi tiết để kể</h3>
+          <p>Từ phần nhân món ăn đến bàn tay đang thao tác, mỗi khung hình cần làm rõ một ý. Câu chữ bổ sung điều hình ảnh chưa kể hết.</p>
+        </li>
+        <li>
+          <span class="step-index" aria-hidden="true">03</span>
+          <h3>Chọn kênh và đọc phản hồi</h3>
+          <p>Chọn kênh phù hợp với nội dung và mục tiêu. Dùng câu hỏi, bình luận và phản hồi được ghi nhận để xem lại cách thể hiện.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section ruled wrap" id="du-an" aria-labelledby="insights-title">
+      <h2 id="insights-title">Góc nhìn nội dung</h2>
+      <p class="section-intro">Phân tích độc lập về góc kể và cách thể hiện nội dung của các thương hiệu.</p>
+      <article class="entry" id="o-pizza" aria-labelledby="pizza-title">
+        <div class="entry-copy">
+          <p class="entry-label">Phân tích độc lập · F&amp;B</p>
+          <h3 id="pizza-title">Ổ Pizza</h3>
+          <p class="entry-thesis">Một chiếc pizza gập, nhiều chi tiết để kể.</p>
+          <h4>Quan sát</h4>
+          <p>Ảnh món trong hộp cho thấy hình dáng chiếc pizza; góc cận làm rõ phần nhân. Hai góc nhìn này tạo chất liệu để kể món ăn cụ thể hơn.</p>
+          <h4>Góc kể đề xuất</h4>
+          <p>Có thể phát triển thành chuỗi ba khoảnh khắc: mở hộp, cầm trên tay, nhìn gần phần nhân. Mỗi hình làm rõ một phần của trải nghiệm thưởng thức.</p>
+          {% if case_links.pizza %}<a class="source-link" href="{{ case_links.pizza }}">Xem fanpage Ổ Pizza ↗</a>{% endif %}
+        </div>
+        {% if growth %}{{ growth_module(growth["o_pizza"]) }}{% endif %}
+        {% if galleries %}{{ post_gallery(galleries["o_pizza"]) }}{% endif %}
+      </article>
+      <article class="entry" id="the-guild" aria-labelledby="guild-title">
+        <div class="entry-copy">
+          <p class="entry-label">Phân tích độc lập · Workshop</p>
+          <h3 id="guild-title">The Guild</h3>
+          <p class="entry-thesis">Một buổi workshop nhìn từ bàn chế tác.</p>
+          <h4>Quan sát</h4>
+          <p>Khung video đặt người xem bên bàn chế tác. Hai người cùng thao tác dưới đèn bàn, cho thấy hoạt động cụ thể diễn ra trong buổi workshop.</p>
+          <h4>Góc kể đề xuất</h4>
+          <p>Có thể mở bằng cảnh cả bàn, rồi đi gần vào tay và dụng cụ để người xem hình dung mình sẽ làm gì khi đến workshop.</p>
+          {% if case_links.guild %}<a class="source-link" href="{{ case_links.guild }}">Xem fanpage The Guild ↗</a>{% endif %}
+        </div>
+        {% if growth %}{{ growth_module(growth["the_guild"]) }}{% endif %}
+        {% if galleries %}{{ post_gallery(galleries["the_guild"]) }}{% endif %}
+      </article>
+      <article class="entry" id="spotlight" aria-labelledby="spotlight-title">
+        <div class="entry-copy">
+          <p class="entry-label">Phân tích độc lập · Quảng cáo ngoài trời</p>
+          <h3 id="spotlight-title">Spotlight</h3>
+          <p class="entry-thesis">Từ màn hình trên phố đến roadshow và foodtruck.</p>
+          <h4>Quan sát</h4>
+          <p>Album Nguyễn Huệ đặt xe roadshow và màn hình LED trong cùng khung phố. Album Tràng Tiền Plaza cho thấy màn hình trên mặt tiền tòa nhà. Khung Foodtruck HIEUTHUHAI đi từ toàn cảnh chiếc xe đến poster và khu trưng bày.</p>
+          <h4>Góc kể đề xuất</h4>
+          <p>Mở bằng một khung rộng để người xem nhận ra địa điểm. Sau đó đi gần vào hình ảnh trên xe, nội dung màn hình hoặc những chi tiết có thể nhìn thấy khi ghé foodtruck.</p>
+          {% if case_links.spotlight %}<a class="source-link" href="{{ case_links.spotlight }}">Xem fanpage Spotlight ↗</a>{% endif %}
+        </div>
+        {% if growth %}{{ growth_module(growth["spotlight"]) }}{% endif %}
+        {% if galleries %}{{ post_gallery(galleries["spotlight"]) }}{% endif %}
+      </article>
+    </section>
+
+    <section class="contact wrap" id="lien-he" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <h2 id="contact-title">Bạn muốn kể điều gì về thương hiệu của mình?</h2>
+        <div>
+          <p>Một món mới, một không gian hay một workshop sắp mở? Chia sẻ điều bạn muốn giới thiệu, phần việc cần hỗ trợ và thời gian dự kiến để MM cùng trao đổi.</p>
+          <a class="button" href="{{ contact_url }}">Trao đổi về dự án</a>
+          <p class="contact-email">{{ contact_email }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="#top"><img src="./assets/mm-lockup-horizontal-red.svg" alt="MM Agency"></a>
+    <a href="#top">Về đầu trang ↑</a>
+  </footer>
+</body>
+</html>
