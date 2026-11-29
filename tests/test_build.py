@@ -11,7 +11,7 @@ from site_checks import check_page
 
 
 class PortfolioChecks(TestCase):
-    def test_monthly_growth_uses_previous_full_month_and_excludes_transition_and_partial_month(self):
+    def test_monthly_growth_includes_transition_and_excludes_partial_month(self):
         months = [
             {"start": "2026-09-01", "end": "2026-09-30", "count": 2},
             {"start": "2026-10-01", "end": "2026-10-31", "count": 4},
@@ -27,7 +27,10 @@ class PortfolioChecks(TestCase):
         pizza = result["o_pizza"]
         self.assertEqual(pizza["baseline_month"], "09/2026")
         self.assertEqual(pizza["baseline_count"], "2")
-        self.assertEqual([(row["month"], row["change"]) for row in pizza["months"]], [("2026-12", "+150,0%")])
+        self.assertEqual(
+            [(row["month"], row["change"], row["transition"]) for row in pizza["months"]],
+            [("2026-10", "+100,0%", True), ("2026-12", "+150,0%", False)],
+        )
 
     def test_hq_url_accepts_only_plain_https(self):
         for bad in ("http://example.com", "https://u:p@example.com/", "https://example.com/?token=x",

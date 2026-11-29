@@ -9,7 +9,7 @@
   <dl class="growth-periods growth-months">
     {% for period in data.months %}
     <div>
-      <dt><time datetime="{{ period.month }}">{{ period.label }}</time></dt>
+      <dt><time datetime="{{ period.month }}">{{ period.label }}</time>{% if period.transition %} <span>· Tháng chuyển giao</span>{% endif %}</dt>
       {% if period.change %}<dd class="growth-count" data-monthly-growth>{{ period.change }}</dd>
       {% else %}<dd class="growth-count">Không tính được phần trăm</dd>{% endif %}
       <dd class="growth-bar" aria-hidden="true"><span style="width: {{ period.bar_width }}%"></span></dd>

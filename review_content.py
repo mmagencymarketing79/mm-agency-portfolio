@@ -91,9 +91,9 @@ def load_monthly_growth(path, baseline):
         if baseline_month not in counts:
             raise ValueError(f"{case_id}: missing the full month before collaboration")
         base = counts[baseline_month]
-        after = [(month, count) for month, count in counts.items() if month > started]
+        after = [(month, count) for month, count in counts.items() if month >= started]
         if not after:
-            raise ValueError(f"{case_id}: missing full months after collaboration began")
+            raise ValueError(f"{case_id}: missing full months from the start of collaboration")
         changes = [(month, (Decimal(count - base) * 100 / base).quantize(
             Decimal("0.1"), rounding=ROUND_HALF_UP
         ) if base else None) for month, count in after]
@@ -107,6 +107,7 @@ def load_monthly_growth(path, baseline):
             "months": [{
                 "month": month.strftime("%Y-%m"),
                 "label": month.strftime("Tháng %m/%Y"),
+                "transition": month == started,
                 "change": (f"{change:+,.1f}".translate(str.maketrans(",.", ".,")) + "%") if change is not None else None,
                 "bar_width": f"{abs(change) * 100 / maximum:.4f}" if change is not None else "0",
             } for month, change in changes],
